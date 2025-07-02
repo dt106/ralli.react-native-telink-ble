@@ -61,6 +61,10 @@ export abstract class RNTelinkBle extends TelinkBleModule {
     this.setStatus(0xffff, false);
   }
 
+  public setSecretKey(meshAddress: number, macAddress: string): void{
+    this.setSecretKey(meshAddress, macAddress);
+  }
+
   /**
    * Set a scene for all devices
    *

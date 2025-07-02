@@ -22,6 +22,18 @@ fun getIntWith3Bytes(byteArray: ByteArray): Int {
   return bb.getInt(0)
 }
 
+fun reverseHexString(inputString: String): String {
+  val arrayString = inputString.split(":")
+
+  var reverseString = ""
+
+  for (string in arrayString) {
+    reverseString  = string + reverseString
+  }
+
+  return reverseString;
+}
+
 fun isSupportedDevice(deviceType: String): Boolean {
   return supportedDeviceTypes.contains(deviceType)
 }

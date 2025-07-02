@@ -160,8 +160,13 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
     meshMessage.sourceAddress = 0x0000
     meshMessage.destinationAddress = getInt(bytes.sliceArray(IntRange(8, 9))).toInt()
 
-    meshMessage.opcode = getInt(bytes.sliceArray(IntRange(10, 11))).toInt()
-    meshMessage.params = bytes.sliceArray(IntRange(12, bytes.size - 1))
+    if (bytes.size >= 21) {
+      meshMessage.opcode = getIntWith3Bytes(bytes.sliceArray(IntRange(10, 12)))
+      meshMessage.params = bytes.sliceArray(IntRange(15, bytes.size - 1))
+    } else {
+      meshMessage.opcode = getInt(bytes.sliceArray(IntRange(10, 11))).toInt()
+      meshMessage.params = bytes.sliceArray(IntRange(12, bytes.size - 1))
+    }
 
     meshMessage.accessType = AccessType.APPLICATION
     meshMessage.appKeyIndex = meshInfo.defaultAppKeyIndex
@@ -1092,5 +1097,24 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
   @ReactMethod
   fun startMesh(id: String) {
     app.initMeshNew(id)
+  }
+  
+  @ReactMethod
+  fun setSecretKey(meshAddress: Int, macAddress: String){
+    val meshAddressString = String.format("%04X", meshAddress);
+    val meshAddressStringReverse = "${meshAddressString[2]}${meshAddressString[3]} ${meshAddressString[0]}${meshAddressString[1]}"
+    // Save Gateway Command
+    sendRawString("A3 FF 00 00 00 00 02 00 $meshAddressStringReverse E0 11 02 E1 00 02 00 01 00 00 00 00 00")
+    val reverseMacAddress = reverseHexString(macAddress)
+    val paramString = ("24 02 28 04 28 11 20 20 $reverseMacAddress $meshAddressStringReverse").replace(" ", "")
+    val aesEncrypt = encrypt(paramString.byteArray).hexString.replace(":", " ").uppercase()
+    sendRawString(
+      "A3 FF 00 00 00 00 02 00 $meshAddressStringReverse E0 11 02 E1 00 03 00 ${
+        aesEncrypt.substring(
+          aesEncrypt.length - 65,
+          aesEncrypt.length - 48
+        )
+      }"
+    )
   }
 }

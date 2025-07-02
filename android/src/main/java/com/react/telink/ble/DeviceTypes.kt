@@ -37,6 +37,7 @@ const val SWITCH_01_BUTTON_WATER_HEATER_ONE_WIRE: String = "02:02:0b"
 const val PARKING_LOT: String = "01:06:01"
 const val PARKING_LOT_SENSOR: String = "03:02:03"
 const val PARKING_LOT_RADAR: String = "01:06:02"
+const val PACKING_LOT_HIGHBAY: String = "01:06:03"
 
 public val supportedDeviceTypes = arrayOf(
   CCT_01,
@@ -76,4 +77,5 @@ public val supportedDeviceTypes = arrayOf(
   PARKING_LOT,
   PARKING_LOT_SENSOR,
   PARKING_LOT_RADAR,
+  PACKING_LOT_HIGHBAY
 )
