@@ -1,0 +1,71 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.telink.ble.mesh.lib" >
+4
+5    <uses-sdk
+6        android:minSdkVersion="23"
+6-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml
+7        android:targetSdkVersion="28" />
+7-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml
+8
+9    <!--
+10         Needed only if your app communicates with already-paired Bluetooth
+11         devices.
+12    -->
+13    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+13-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:6:5-76
+13-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:6:22-73
+14    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+14-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:8:5-79
+14-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:8:22-76
+15
+16    <!-- Request legacy Bluetooth permissions on older devices. -->
+17    <uses-permission android:name="android.permission.BLUETOOTH" />
+17-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:11:5-68
+17-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:11:22-65
+18    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+18-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:13:5-74
+18-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:13:22-71
+19
+20    <!--
+21         Needed only if your app looks for Bluetooth devices.
+22         You must add an attribute to this permission, or declare the
+23         ACCESS_FINE_LOCATION permission, depending on the results when you
+24         check location usage in your app.
+25    -->
+26    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+26-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:19:5-73
+26-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:19:22-70
+27
+28    <!--
+29         Needed only if your app makes the device discoverable to Bluetooth
+30         devices.
+31    -->
+32    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+32-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:23:5-78
+32-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:23:22-75
+33
+34    <!-- Always include this permission -->
+35    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+35-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:26:5-81
+35-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:26:22-78
+36
+37    <!-- Include only if your app benefits from precise location access. -->
+38    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+38-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:8:5-79
+38-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:8:22-76
+39
+40    <uses-feature
+40-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:31:5-33:35
+41        android:name="android.hardware.bluetooth"
+41-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:32:9-50
+42        android:required="true" />
+42-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:33:9-32
+43    <uses-feature
+43-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:35:5-37:35
+44        android:name="android.hardware.bluetooth_le"
+44-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:36:9-53
+45        android:required="true" />
+45-->/Applications/RangDong/SmartHome/ralliparkinglot/node_modules/react-native-telink-ble/android/TelinkBleMeshLib/src/main/AndroidManifest.xml:37:9-32
+46
+47</manifest>
