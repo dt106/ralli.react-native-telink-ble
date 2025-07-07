@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.*
 import android.provider.Settings
+import android.util.Log
 import android.util.SparseIntArray
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -263,6 +264,7 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
     } else {
       sendEventWithName(TelinkBleEvent.EVENT_TYPE_FAST_PROVISIONING_FAIL, null)
     }
+    MeshService.getInstance().idle(true)
   }
 
   private fun startMeshScanning() {
@@ -301,6 +303,8 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
   @ReactMethod
   fun setStatus(meshAddress: Int, status: Boolean) {
     val appKeyIndex: Int = meshInfo.defaultAppKeyIndex
+    Log.d("SEND-CHECK", "Gửi group với AppKey index: $appKeyIndex")
+
     val onOff = if (status) 1 else 0
     val onOffSetMessage = OnOffSetMessage.getSimple(
       meshAddress,
@@ -691,7 +695,7 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
         deviceInfo!!.subList.remove(groupAddress as Int?)
       }
       promise.resolve(groupAddress)
-      TelinkBleApplication.getInstance().getMeshInfo()?.saveOrUpdate(reactApplicationContext)
+      meshInfo.saveOrUpdate(reactApplicationContext)
     }
 
   }
