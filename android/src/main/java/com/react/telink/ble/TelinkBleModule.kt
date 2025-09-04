@@ -200,6 +200,7 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
       nodeInfo.deviceUUID = Encipher.calcUuidByMac(fastProvisioningDevice.mac)
       val device = NetworkingDevice(nodeInfo)
       device.state = NetworkingState.PROVISIONING
+      Log.i("bhv", "onFastProvisionDeviceFound nodeInfo.compositionData: " + nodeInfo.compositionData)
       devices.add(device)
 
       meshInfo.increaseProvisionIndex(
@@ -228,11 +229,21 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
         meshInfo.insertDevice(
           networkingDevice.nodeInfo
         )
+        Log.i("bhv", "onFastProvisionComplete networkingDevice pid: ${networkingDevice.nodeInfo.compositionData.pid}")
         val advertisingDevice = networkingDevice.advertisingDevice
         val bleDevice = WritableNativeMap()
         if(advertisingDevice ==null) {
+          val pid = networkingDevice.nodeInfo.compositionData.pid
+          var deviceType: String? = null
+          if (pid == 534){
+            deviceType = "01:06:02"
+          } else if (pid == 278){
+            deviceType = "01:06:01"
+          } else if (pid == 790){
+            deviceType = "01:06:03"
+          }
           bleDevice.putString("manufacturerData", null)
-          bleDevice.putString("deviceType", null)
+          bleDevice.putString("deviceType", deviceType)
           bleDevice.putString("version", null)
           bleDevice.putString("uuid", networkingDevice.nodeInfo.deviceUUID.hexString)
           bleDevice.putString("name", null)
@@ -242,6 +253,7 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
         }
         else {
           val manufacturerData = advertisingDevice.scanRecord.hexString
+          Log.i("bhv", "onFastProvisionComplete manufacturerData: $manufacturerData")
           bleDevice.putString("manufacturerData", manufacturerData)
           bleDevice.putString("deviceType", manufacturerData.substring(147, 147 + 8))
           bleDevice.putString("version", manufacturerData.substring(165, 165 + 5))
@@ -1027,7 +1039,7 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
         val scanEvent = event as ScanEvent
         if (foundDevice == null) {
           foundDevice = scanEvent.advertisingDevice;
-          println("scan_device device found " + scanEvent.advertisingDevice.device.address)
+          println("scan_device device found " + scanEvent.advertisingDevice.device)
           onDeviceFound(scanEvent.advertisingDevice)
         }
 

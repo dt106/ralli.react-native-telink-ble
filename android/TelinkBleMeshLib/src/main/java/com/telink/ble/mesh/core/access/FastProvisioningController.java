@@ -357,6 +357,9 @@ public class FastProvisioningController {
             if (!isMessageSent) {
                 log("message send error");
             }
+            else{
+                log("message sent");
+            }
             return isMessageSent;
         }
         return false;
