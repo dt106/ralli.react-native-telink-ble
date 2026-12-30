@@ -108,6 +108,8 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
     app.addEventListener(GattOtaEvent.EVENT_TYPE_OTA_SUCCESS, this)
     app.addEventListener(GattOtaEvent.EVENT_TYPE_OTA_PROGRESS, this)
     app.addEventListener(GattOtaEvent.EVENT_TYPE_OTA_FAIL, this)
+    app.addEventListener(AutoConnectEvent.EVENT_TYPE_AUTO_CONNECT_LOGIN, this)
+    app.addEventListener(MeshEvent.EVENT_TYPE_DISCONNECTED, this)
   }
 
   @ReactMethod
@@ -869,8 +871,24 @@ class TelinkBleModule(reactContext: ReactApplicationContext) :
     MeshLogger.log("publication err: " + statusMessage.status)
   }
 
+  private fun onMeshConnectionChanged(connected: Boolean) {
+    // can fire before JS has loaded, JS then reads isMeshConnected
+    if (reactApplicationContext.hasActiveReactInstance()) {
+      sendEventWithName(TelinkBleEvent.EVENT_MESH_NETWORK_CONNECTION, connected)
+    }
+  }
+
+  @ReactMethod
+  fun isMeshConnected(promise: Promise) {
+    promise.resolve(MeshService.getInstance().isProxyLogin)
+  }
+
   override fun performed(event: Event<String?>?) {
     when {
+      event!!.type == AutoConnectEvent.EVENT_TYPE_AUTO_CONNECT_LOGIN -> onMeshConnectionChanged(true)
+
+      event.type == MeshEvent.EVENT_TYPE_DISCONNECTED -> onMeshConnectionChanged(false)
+
       event!!.type == ProvisioningEvent.EVENT_TYPE_PROVISION_BEGIN -> {
         onProvisionStart(event as ProvisioningEvent)
         val device = event as ProvisioningEvent

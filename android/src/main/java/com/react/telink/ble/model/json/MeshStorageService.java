@@ -41,6 +41,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Random;
 
 public class MeshStorageService {
   public static final String JSON_FILE = "mesh.json";
@@ -292,6 +293,22 @@ public class MeshStorageService {
   }
 
   /**
+   * @param usedRanges inclusive {low, high} pairs
+   * @return first address of a random free 0x400 block, or -1 if all are taken
+   */
+  static int pickFreeRangeLow(List<int[]> usedRanges, Random random) {
+    List<Integer> free = new ArrayList<>();
+    for (int low = 1; low + 0x03FF <= 0x7FFF; low += 0x0400) {
+      boolean used = false;
+      for (int[] range : usedRanges) {
+        used |= range[0] <= low + 0x03FF && range[1] >= low;
+      }
+      if (!used) free.add(low);
+    }
+    return free.isEmpty() ? -1 : free.get(random.nextInt(free.size()));
+  }
+
+  /**
    * convert meshStorage to mesh instance
    *
    * @param meshStorage imported from json object or web cloud
@@ -322,20 +339,17 @@ public class MeshStorageService {
     }
 
     MeshStorage.Provisioner localProvisioner = null;
-    int maxRangeHigh = -1;
-    int tmpHigh;
+    List<int[]> usedRanges = new ArrayList<>();
     for (MeshStorage.Provisioner provisioner : meshStorage.provisioners) {
       if (mesh.provisionerUUID.equals(provisioner.UUID)) {
         localProvisioner = provisioner;
-        maxRangeHigh = -1;
         break;
       } else {
         for (MeshStorage.Provisioner.AddressRange unRange :
           provisioner.allocatedUnicastRange) {
-          tmpHigh = MeshUtils.hexString2Int(unRange.highAddress, ByteOrder.BIG_ENDIAN);
-          if (maxRangeHigh == -1 || maxRangeHigh < tmpHigh) {
-            maxRangeHigh = tmpHigh;
-          }
+          usedRanges.add(new int[]{
+            MeshUtils.hexString2Int(unRange.lowAddress, ByteOrder.BIG_ENDIAN),
+            MeshUtils.hexString2Int(unRange.highAddress, ByteOrder.BIG_ENDIAN)});
         }
       }
     }
@@ -360,17 +374,26 @@ public class MeshStorageService {
         }
          */
     if (localProvisioner == null) {
-      int low = maxRangeHigh + 1;
-
-      if (low + 0xFF > MeshUtils.UNICAST_ADDRESS_MAX) {
+      if (meshStorage.nodes != null) {
+        for (MeshStorage.Node node : meshStorage.nodes) {
+          int address = MeshUtils.hexString2Int(node.unicastAddress, ByteOrder.BIG_ENDIAN);
+          int elements = node.elements == null ? 1 : Math.max(1, node.elements.size());
+          usedRanges.add(new int[]{address, address + elements - 1});
+        }
+      }
+      int low = pickFreeRangeLow(usedRanges, new Random());
+      if (low == -1) {
         MeshLogger.d("no available unicast range");
         return false;
       }
       final int high = low + 0x03FF;
       mesh.unicastRange = new ArrayList<AddressRange>();
       mesh.unicastRange.add(new AddressRange(low, high));
-      mesh.localAddress = low;
-      mesh.resetProvisionIndex(low + 1);
+      // Nodes drop messages from an address whose sequence number went backwards, and an import
+      // restarts it at 0. So every import takes a new address, which also keeps phones apart.
+      // shortcut: random address, two phones can still collide (~1 in 7900), assign centrally if it matters
+      mesh.localAddress = low + new Random().nextInt(0x100);
+      mesh.resetProvisionIndex(low + 0x100);
       mesh.addressTopLimit = high;
       mesh.sequenceNumber = 0;
 //            MeshStorage.Provisioner.AddressRange unicastRange = localProvisioner.allocatedUnicastRange.get(0);
